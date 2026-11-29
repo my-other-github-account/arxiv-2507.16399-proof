@@ -767,8 +767,7 @@ end
 
 section
 open OMA.S_arxiv_2507_16399 Polynomial Matrix Port
-namespace OMA
-theorem solution : type_of% @S_arxiv_2507_16399.main := by
+theorem OMA.solution : type_of% @OMA.S_arxiv_2507_16399.main := by
   intro m a h
   have hs (i j) : polyP a j i=polyP a i j := by simp [polyP,pencil,add_comm]
   have hn (x : ℝ) (v : Fin m → ℝ) : 0 ≤ ∑ i, ∑ j, ((polyP a i j).eval x)*v i*v j := by
@@ -777,5 +776,4 @@ theorem solution : type_of% @S_arxiv_2507_16399.main := by
   obtain ⟨d,Q,hd,H⟩ := clearedGram (polyP a) hs hn
   obtain ⟨T,hT⟩ := cancelDen (polyP a) d hd Q H
   exact polyConsumer a T hT
-end OMA
 end
